@@ -142,6 +142,9 @@ function trackWhatsAppClicks() {
       };
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push(payload);
+      if (typeof window.va === "function") {
+        window.va("event", { name: "whatsapp_click", data: { page_path: page, placement } });
+      }
       if (typeof window.gtag === "function") {
         window.gtag("event", "whatsapp_click", {
           page_path: page,
@@ -153,6 +156,22 @@ function trackWhatsAppClicks() {
   );
 }
 
+/** Vercel Web Analytics: cookieless, nessun banner necessario. Attivo solo in produzione. */
+function mountVercelAnalytics() {
+  if (import.meta.env.DEV) return;
+  window.va =
+    window.va ||
+    function () {
+      (window.vaq = window.vaq || []).push(arguments);
+    };
+  if (document.querySelector('script[src="/_vercel/insights/script.js"]')) return;
+  const script = document.createElement("script");
+  script.defer = true;
+  script.src = "/_vercel/insights/script.js";
+  document.head.appendChild(script);
+}
+
+mountVercelAnalytics();
 mountChrome();
 trackWhatsAppClicks();
 mountSchema();
