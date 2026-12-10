@@ -104,7 +104,8 @@ function mountChrome() {
           <a href="/preparazione-atletica/">Preparazione</a> ·
           <a href="/problemi/">Guide</a> ·
           <a href="/contatti/">Contatti</a> ·
-          <a href="/privacy/">Privacy</a>
+          <a href="/privacy/">Privacy</a> ·
+          <a href="#" data-cookie-prefs>Preferenze cookie</a>
         </nav>
       </div>
       <div class="container" style="margin-top:1.25rem">
@@ -171,8 +172,84 @@ function mountVercelAnalytics() {
   document.head.appendChild(script);
 }
 
+/* ---------- Google Analytics (tag Google) con consenso cookie ---------- */
+const GTAG_ID = "GTM-WHX8WJTH";
+const CONSENT_KEY = "mf-cookie-consent"; // "granted" | "denied"
+
+function readConsent() {
+  try {
+    return localStorage.getItem(CONSENT_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function saveConsent(value) {
+  try {
+    localStorage.setItem(CONSENT_KEY, value);
+  } catch {
+    /* storage non disponibile: la scelta vale solo per questa visita */
+  }
+}
+
+/** Carica il tag Google solo dopo il consenso esplicito (Garante privacy). */
+function loadGoogleTag() {
+  if (window.__mfGtagLoaded) return;
+  window.__mfGtagLoaded = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () {
+    window.dataLayer.push(arguments);
+  };
+  window.gtag("js", new Date());
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${GTAG_ID}`;
+  document.head.appendChild(script);
+}
+
+function showCookieBanner() {
+  if (document.querySelector(".cookie-banner")) return;
+  const banner = document.createElement("div");
+  banner.className = "cookie-banner";
+  banner.setAttribute("role", "dialog");
+  banner.setAttribute("aria-live", "polite");
+  banner.setAttribute("aria-label", "Preferenze cookie");
+  banner.innerHTML = `
+    <p>
+      Uso cookie di statistica (Google Analytics) per capire come viene usato il sito.
+      Li attivo solo se accetti. <a href="/privacy/">Privacy</a>
+    </p>
+    <div class="cookie-banner__actions">
+      <button type="button" class="btn btn-outline" data-consent="denied">Rifiuta</button>
+      <button type="button" class="btn btn-primary" data-consent="granted">Accetta</button>
+    </div>`;
+  banner.addEventListener("click", (event) => {
+    const btn = event.target instanceof Element ? event.target.closest("[data-consent]") : null;
+    if (!btn) return;
+    const value = btn.getAttribute("data-consent");
+    saveConsent(value);
+    banner.remove();
+    if (value === "granted") loadGoogleTag();
+    else if (window.__mfGtagLoaded) location.reload();
+  });
+  document.body.appendChild(banner);
+}
+
+function mountCookieConsent() {
+  const choice = readConsent();
+  if (choice === "granted") loadGoogleTag();
+  else if (choice !== "denied") showCookieBanner();
+  document.addEventListener("click", (event) => {
+    const link = event.target instanceof Element ? event.target.closest("[data-cookie-prefs]") : null;
+    if (!link) return;
+    event.preventDefault();
+    showCookieBanner();
+  });
+}
+
 mountVercelAnalytics();
 mountChrome();
+mountCookieConsent();
 trackWhatsAppClicks();
 mountSchema();
 mountSampleRadars();

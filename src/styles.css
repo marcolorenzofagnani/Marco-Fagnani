@@ -1561,3 +1561,34 @@ section {
     font-size: 0.92rem;
   }
 }
+
+/* Banner consenso cookie */
+.cookie-banner {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 60;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 1rem 1.15rem;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: 0.92rem;
+}
+.cookie-banner p {
+  margin: 0 0 0.75rem;
+}
+.cookie-banner a {
+  color: var(--teal-deep);
+  font-weight: 600;
+}
+.cookie-banner__actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
