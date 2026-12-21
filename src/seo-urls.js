@@ -28,6 +28,7 @@ export const INDEXABLE_PATHS = [
   "/return-to-play/",
   "/preparazione-atletica/",
   "/contatti/",
+  "/welfare-aziendale/",
   "/milano-forlanini/",
   "/problemi/",
   "/mal-di-schiena-milano/",
