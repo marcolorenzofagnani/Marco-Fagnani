@@ -103,6 +103,7 @@ function mountChrome() {
           <a href="/return-to-play/">Return to play</a> ·
           <a href="/preparazione-atletica/">Preparazione</a> ·
           <a href="/problemi/">Guide</a> ·
+          <a href="/welfare-aziendale/">Welfare Edenred</a> ·
           <a href="/contatti/">Contatti</a> ·
           <a href="/privacy/">Privacy</a> ·
           <a href="#" data-cookie-prefs>Preferenze cookie</a>

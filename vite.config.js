@@ -36,6 +36,7 @@ export default defineConfig({
         rtp: resolve(__dirname, "return-to-play.html"),
         preparazione: resolve(__dirname, "preparazione-atletica.html"),
         contatti: resolve(__dirname, "contatti.html"),
+        welfare: resolve(__dirname, "welfare-aziendale.html"),
         sede: resolve(__dirname, "milano-forlanini.html"),
         problemi: resolve(__dirname, "problemi.html"),
         blog: resolve(__dirname, "blog.html"),
