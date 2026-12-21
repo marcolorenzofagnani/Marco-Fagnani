@@ -1592,3 +1592,18 @@ section {
   justify-content: flex-end;
   flex-wrap: wrap;
 }
+
+.hero-proof {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.hero-proof a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+.hero-proof a span {
+  color: #f5b301;
+  letter-spacing: 0.05em;
+}
